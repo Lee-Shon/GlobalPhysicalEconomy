@@ -33,11 +33,26 @@
 
 ---
 
-## 三、本公开包里有什么？
+## 三、全球深水港送达货运能耗（`clean-transport-v1` 科学可视化）
+
+![Global Delivered Freight Energy (Equal Earth, Log2 Scale)](figures/global_transport_energy_scientific_v1.png)
+
+- **完整全球栅格数据下载（289.5 MB，19 个 `0.05°` 图层）**：见本仓库 [Releases `v1.0`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.0) 附件 `potential_mid.npz`（含 `raster_manifest.json` 与 `global_coverage_stats.json`；该栅格基于 OSM/Overture 路网衍生，遵守 ODbL 1.0 / CDLA-Permissive-2.0，详见 [`NOTICE.md`](NOTICE.md)）。
+- **复现绘图脚本**：下载 `potential_mid.npz` 后运行 `python3 tools/plot_transport_energy_map.py --input potential_mid.npz --output figures/global_transport_energy_scientific_v1.png`（仅依赖 `numpy` 与 `Pillow`）。
+- **为什么这样画才算科学可视化**：
+  1. **等面积投影（Equal Earth）**：消除经纬度直出图把南极/北极拉大数倍的面积失真；
+  2. **面积加权（`cos φ`）统计**：去除南极后，无冰陆地真实中位数是 **457 MJ/t**、直连路网陆地是 **277 MJ/t**，而非被极地拉偏的原始格点中位数 **864 MJ/t**；
+  3. **感知均匀色阶 + 对数（`log2`）物理刻度**：采用色盲友好的反向 Inferno 色带（亮=低耗、暗=高耗，灰度打印亦单调可读），每档代表能耗翻倍（`40 → 80 → 160 → 320 → 640 → 1,280 → 2,560+ MJ/t`），沿海港口带与内陆干线层次清晰；
+  4. **诚实标出外推与不可达区域**：距已测路网 >25 km 的荒漠/雨林/高原/极地采用斜线降饱和标注，不把外推伪装成实测。
+
+---
+
+## 四、本公开包里有什么？
 
 - `code/world6/`：本地离线可交互宏观物理经济模型（已修复粮食缺源静默跳过限制的 Bug）。
 - `data/process_library/`：747 种抽象生产功能、871 条产品工艺链（已剥离旧版高错率的 1,721 个手工工厂钉）。
 - `data/world6_inputs/`：基于 World Bank WDI、FAOSTAT、OWID、EIA、ILO、Eurostat 整理的全球 2023 基准宏观底账。
+- `figures/` & `tools/plot_transport_energy_map.py`：全球干净交通能耗科学可视化成图与可复现绘图脚本。
 - `reports/audit_reports/`：我们自己做过的**真实查错报告与底层设计矛盾通查**（欢迎对着抓虫）。
 - `LICENSE`：**MITNC-1.0**（除 Anthropic, PBC 及其关联方/爬虫/训练流水线外，全世界个人、科研机构与企业均可自由使用、修改与商用）。
 - `NOTICE.md`：全部上游开放数据源署名与交通路网 ODbL/CDLA 双协议边界说明。
@@ -45,7 +60,7 @@
 
 ---
 
-## 四、许可证与使用底线
+## 五、许可证与使用底线
 
 本项目原创代码、抽象工艺库、模型与文档采用 **`MITNC-1.0`**（MIT + NO CLAUDE License）：
 - **欢迎**全世界的个人开发者、科研人员、开源社区与除 Anthropic 之外的企业自由使用、推导、二次开发和商用；
