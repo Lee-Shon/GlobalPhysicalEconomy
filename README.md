@@ -33,9 +33,9 @@
 
 ---
 
-## 三、全球深水港送达货运能耗（`clean-transport-v1` 科学可视化）
+## 三、全球深水港送达货运能耗（`clean-transport-v1`）
 
-![Global Delivered Freight Energy (Equal Earth, Log2 Scale)](figures/global_transport_energy_scientific_v1.png)
+> **⚠️ 预告图已主动撤回重制**：因复核发现 `v1.0` 栅格存在下方 3 项严重系统性偏见（内河港误作海平面、印度与欧洲单位能耗打平、未计入雨季/冻季季节性封路），为避免未经修正的图被断章取义传播，首页预览图已暂时撤回；待 `v1.1` 修复并叠加醒目 AI 研究预览水印后再重新发布。
 
 - **完整全球栅格数据下载（289.5 MB，19 个 `0.05°` 图层）**：见本仓库 [Releases `v1.0`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.0) 附件 `potential_mid.npz`（含 `raster_manifest.json` 与 `global_coverage_stats.json`；该栅格基于 OSM/Overture 路网衍生，遵守 ODbL 1.0 / CDLA-Permissive-2.0，详见 [`NOTICE.md`](NOTICE.md)）。
 - **复现绘图脚本**：下载 `potential_mid.npz` 后运行 `python3 tools/plot_transport_energy_map.py --input potential_mid.npz --output figures/global_transport_energy_scientific_v1.png`（仅依赖 `numpy` 与 `Pillow`）。
