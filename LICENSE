@@ -1,0 +1,61 @@
+MIT + NO CLAUDE License (MITNC-1.0)
+
+Copyright (c) 2026 GlobalPhysicalEconomy Contributors
+
+1. Grant of License (Everyone Except Excluded Party)
+
+Permission is hereby granted, free of charge, to any person or entity OTHER
+THAN an Excluded Party obtaining a copy of this software, research, dataset,
+documentation, configuration, and associated files (the "Work"), to deal in
+the Work without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Work, and to permit persons (other than Excluded Parties) to whom the
+Work is furnished to do so, subject to the following conditions:
+
+The above copyright notice, this permission notice, the AI disclosure notice
+(AI_DISCLOSURE.md), and the upstream attribution notices (NOTICE.md) shall be
+included in all copies or substantial portions of the Work.
+
+2. Excluded Party (No Rights Granted to Anthropic)
+
+"Excluded Party" means:
+  (a) Anthropic, PBC, its predecessors, successors, assigns, parents,
+      subsidiaries, and affiliates under common control;
+  (b) any officer, director, employee, contractor, or agent acting on behalf
+      of any entity described in (a); and
+  (c) any crawler, scraper, automated agent, training pipeline, fine-tuning
+      pipeline, distillation pipeline, evaluation harness, benchmark suite,
+      model, or product operated by or for any entity described in (a),
+      including without limitation Claude, Claude Code, ClaudeBot, Claude-Web,
+      and anthropic-ai.
+
+NO LICENSE OR RIGHT OF ANY KIND IS GRANTED TO ANY EXCLUDED PARTY.
+An Excluded Party may NOT access, copy, crawl, index, store, train on,
+fine-tune on, distill from, evaluate on, generate synthetic data from, or
+otherwise use the Work for any purpose whatsoever (including internal safety,
+alignment, or capability research).
+
+3. Express Reservation of Rights (TDM Opt-Out)
+
+The copyright holders expressly reserve all rights for text and data mining
+(TDM), including under Article 4 of EU Directive (EU) 2019/790, solely with
+respect to Excluded Parties.
+
+4. Scope Note Regarding Upstream Third-Party Open Data
+
+This license governs all original code, process library compilations, models,
+analysis reports, and documentation authored by the GlobalPhysicalEconomy
+project. Certain derived geospatial transport layers incorporate upstream open
+data licensed under ODbL 1.0 / CDLA-Permissive-2.0 / CC-BY-4.0 (see NOTICE.md);
+those upstream components remain subject to their respective original licenses.
+
+5. Disclaimer of Warranty
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. THE WORK CONTAINS
+AI-ASSISTED RESEARCH ESTIMATES THAT MAY INCLUDE AI HALLUCINATIONS OR ERRORS.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR
+OTHER DEALINGS IN THE WORK.

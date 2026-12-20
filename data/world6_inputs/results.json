@@ -1,0 +1,1130 @@
+{
+  "_ai_hallucination_warning": "AI-ASSISTED RESEARCH ESTIMATE — MAY CONTAIN AI HALLUCINATIONS OR DATA GAPS. DO NOT TRUST WITHOUT INDEPENDENT VERIFICATION. See AI_DISCLOSURE.md and reports/audit_reports/.",
+  "_ai_hallucination_warning_zh": "【AI 幻觉提醒】本数据由人机协作与 AI 辅助生成，数据库尚不全面且可能存在估算偏差或 AI 幻觉，请勿未经独立核实直接盲信；欢迎拿去推导并用常识检验、反馈或共同修正。",
+  "_provenance_trace": "GPE1-CEA2015E9C91",
+  "world": {
+    "population": 8091772415.346174,
+    "jointMin": 2856689393.6062217,
+    "jointMax": 5465407415.031035,
+    "cells": 179009738.0,
+    "bin4": 3054450.3461742834,
+    "EG.ELC.ACCS.ZS": 675340060.4860004,
+    "completePop": 5818195423.0,
+    "completeN": 134.0,
+    "completeMin": 2856689393.6062217,
+    "completeMax": 3691707402.313901,
+    "independence": 3152236562.832514,
+    "bin0": 3520886608.9941278,
+    "bin1": 2986571963.0186925,
+    "bin2": 1303972116.2331436,
+    "bin3": 277287276.75402516,
+    "SH.H2O.SMDW.ZS": 1975005589.9056046,
+    "EG.CFT.ACCS.ZS": 2046309245.4500012
+  },
+  "basic": {
+    "population": 8091772415.346174,
+    "jointMin": 5382004446.583009,
+    "jointMax": 6013454719.077323,
+    "cells": 179009738.0,
+    "bin4": 3054450.3461742834,
+    "EG.ELC.ACCS.ZS": 675340060.4860004,
+    "completePop": 7980425737.0,
+    "completeN": 182.0,
+    "completeMin": 5382004446.583009,
+    "completeMax": 5912411938.182556,
+    "independence": 5569543218.265266,
+    "bin0": 3520886608.9941278,
+    "bin1": 2986571963.0186925,
+    "bin2": 1303972116.2331436,
+    "bin3": 277287276.75402516,
+    "SH.H2O.SMDW.ZS": 1975005589.9056046,
+    "EG.CFT.ACCS.ZS": 2046309245.4500012
+  },
+  "missing": {
+    "electricity": 41360585.34617424,
+    "EG.ELC.ACCS.ZS": 28170981.34617424,
+    "workers": 123188938.34617424,
+    "kcal": 119472636.34617424,
+    "protein": 119472636.34617424,
+    "internet": 513115922.34617424,
+    "poorDiet": 3460195387.3461742,
+    "SH.H2O.SMDW.ZS": 2255617316.3461742,
+    "EG.CFT.ACCS.ZS": 46706608.34617424,
+    "SH_UHC_SCI": 41297406.34617424,
+    "SH.MED.BEDS.ZS": 5138526232.346174,
+    "hours": 3564941863.3461742,
+    "informal": 4218542173.3461742,
+    "wage": 4370274800.346174,
+    "SG.TIM.UWRK.FE": 8045677508.346174,
+    "SG.TIM.UWRK.MA": 8045677508.346174
+  },
+  "quantiles": {
+    "kcal": [
+      2449.19,
+      2900.05,
+      3538.55
+    ],
+    "protein": [
+      62.36,
+      82.6,
+      130.42
+    ],
+    "hours": [
+      35.96,
+      42.49,
+      45.82
+    ],
+    "internet": [
+      37.57020187,
+      78.33670044,
+      93.52559662
+    ],
+    "poorDiet": [
+      4.5,
+      20.3,
+      74.8
+    ]
+  },
+  "grain": {
+    "asMatched": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 39685.60893449689,
+      "energyTJ": 5935957.498726332,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.0,
+      "extraTJ": 0.0,
+      "changedKt": 4.904887747704984e-11,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 3.1439850722847495e-11,
+      "comparable": true,
+      "minShare": 0.9999999999999998,
+      "fairOpt": null,
+      "regionsShort": 0,
+      "populationInShortRegions": 0,
+      "objective": "energy"
+    },
+    "energy": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 39683.91454803842,
+      "energyTJ": 5934909.296385083,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 8289.829298854944,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 1.7985612998927536e-11,
+      "comparable": true,
+      "minShare": 0.9999999999999994,
+      "fairOpt": null,
+      "regionsShort": 0,
+      "populationInShortRegions": 0,
+      "objective": "energy"
+    },
+    "labor": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 39683.89832875926,
+      "energyTJ": 5934930.093572482,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 7662.78919288133,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 2.560618383995461e-11,
+      "comparable": true,
+      "minShare": 0.9999999999999994,
+      "fairOpt": null,
+      "regionsShort": 0,
+      "populationInShortRegions": 0,
+      "objective": "hours"
+    },
+    "balanced": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 39683.90701562483,
+      "energyTJ": 5934909.877695833,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 8114.573048992019,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 1.830890994369838e-11,
+      "comparable": true,
+      "minShare": 0.9999999999999994,
+      "fairOpt": null,
+      "regionsShort": 0,
+      "populationInShortRegions": 0,
+      "objective": "joint"
+    },
+    "closure": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 39637.08447472598,
+      "energyTJ": 5906738.005693328,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 11860.908702670029,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 4895.084047513801,
+      "comparable": false,
+      "minShare": 0.6843918406603269,
+      "fairOpt": null,
+      "regionsShort": 16,
+      "populationInShortRegions": 459168668.0,
+      "objective": "energy"
+    },
+    "protected": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 39634.16698695976,
+      "energyTJ": 5901612.421824002,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 15392.407542364635,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 5577.698394118374,
+      "comparable": false,
+      "minShare": 0.7463073419666885,
+      "fairOpt": 0.7463073519666885,
+      "regionsShort": 48,
+      "populationInShortRegions": 2642288399.0000005,
+      "objective": "fair"
+    },
+    "priorPeaks": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 39631.82201439705,
+      "energyTJ": 5898861.8508406775,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 62342.549779075656,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 3155.684093731226,
+      "comparable": false,
+      "minShare": 0.8620135045108818,
+      "fairOpt": 0.8620135145108819,
+      "regionsShort": 18,
+      "populationInShortRegions": 3313446565.0,
+      "objective": "fair"
+    },
+    "shortLabor": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 33732.76759432231,
+      "energyTJ": 4982094.064549162,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 201704.25243551313,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 187803.39658642613,
+      "comparable": false,
+      "minShare": 0.855280681887066,
+      "fairOpt": 0.8552806918870663,
+      "regionsShort": 161,
+      "populationInShortRegions": 7965180826.0,
+      "objective": "fair"
+    },
+    "sourceLoss": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 39386.7713920601,
+      "energyTJ": 5789241.240017898,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 34528.35124951796,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 27513.368559460203,
+      "comparable": false,
+      "minShare": 0.6194631968869098,
+      "fairOpt": 0.6194632068869099,
+      "regionsShort": 88,
+      "populationInShortRegions": 3920428096.0,
+      "objective": "fair"
+    },
+    "reference": {
+      "balanceAlerts": [
+        [
+          "VNM",
+          "15",
+          92.0
+        ]
+      ],
+      "incompleteBalance": 125,
+      "pairedKt": 0,
+      "hoursMh": 7455.977332211348,
+      "energyTJ": 2779734.370235686,
+      "baseHoursMh": 39685.60893449689,
+      "baseEnergyTJ": 5935957.498726332,
+      "extraHoursMh": 0.019698000000000323,
+      "extraTJ": 0.11818799999999285,
+      "changedKt": 718105.6513408317,
+      "trackedKt": 1341039.0,
+      "lockedKt": 80915.80099914929,
+      "shortKt": 332780.1956730255,
+      "comparable": false,
+      "minShare": 0.017478484716635115,
+      "fairOpt": 0.017478484716635115,
+      "regionsShort": 161,
+      "populationInShortRegions": 7136466881.0,
+      "objective": "fair"
+    }
+  },
+  "balanceSensitivity": {
+    "False": {
+      "locked": 80838.34397131922,
+      "savings": {
+        "hoursMh": {
+          "base": 39686.182056458856,
+          "net": 2.283076489409723,
+          "route": 1.7019154340814566,
+          "returnMatch": 0.7503997459134553,
+          "interaction": -0.16923869058518903,
+          "routeShare": 1.617296088788862,
+          "returnShare": 0.6657804006208607
+        },
+        "energyTJ": {
+          "base": 5936294.905832366,
+          "net": 1537.062294458039,
+          "route": 1047.6194558683783,
+          "returnMatch": 571.1762262750417,
+          "interaction": -81.73338768538088,
+          "routeShare": 1006.7527620256878,
+          "returnShare": 530.3095324323513
+        }
+      },
+      "closure": 5577.698394118376
+    },
+    "True": {
+      "locked": 80915.80099914929,
+      "savings": {
+        "hoursMh": {
+          "base": 39685.60893449689,
+          "net": 2.2831049881206127,
+          "route": 1.7019188720732927,
+          "returnMatch": 0.7504255188323441,
+          "interaction": -0.1692394027923001,
+          "routeShare": 1.6172991706807807,
+          "returnShare": 0.665805817439832
+        },
+        "energyTJ": {
+          "base": 5935957.498726332,
+          "net": 1537.0843495326117,
+          "route": 1047.621030498296,
+          "returnMatch": 571.1966637466103,
+          "interaction": -81.73334471229464,
+          "routeShare": 1006.7543581421487,
+          "returnShare": 530.329991390463
+        }
+      },
+      "closure": 5577.698394118374
+    }
+  },
+  "life": {
+    "exact": {
+      "basketPop": 8091735523.999987,
+      "h": 764798043950.33,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 752959736383.5771,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 1885067978.2953777,
+      "weekly": 4.175527478707283,
+      "min": 0.0,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.0,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "flex": {
+      "basketPop": 8091735523.999987,
+      "h": 764798043950.33,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 752959736383.5771,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 5336063575.97455,
+      "weekly": 4.175527478707283,
+      "min": 0.007925770654956298,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.007925771654956299,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "skills": {
+      "basketPop": 8091735523.999987,
+      "h": 764798043950.33,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 752959736383.5771,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 5201443767.016875,
+      "weekly": 4.175527478707283,
+      "min": 0.007925770654956298,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.007925771654956299,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "narrow": {
+      "basketPop": 8091735523.999987,
+      "h": 472230435985.1413,
+      "mj": 168113298719481.75,
+      "power": 13751694762737.115,
+      "carbon": 8476086304055.407,
+      "capital": 2503891836610.4404,
+      "hours": 464897334869.04785,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 5634235565.388952,
+      "weekly": 2.578081539720735,
+      "min": 0.009435412120294579,
+      "minimumBound": 0.009373140466474236,
+      "floor": 0.00943541312029458,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "wide": {
+      "basketPop": 8091735523.999987,
+      "h": 1084656897049.963,
+      "mj": 280893566767241.4,
+      "power": 19753894520560.71,
+      "carbon": 18762312497350.86,
+      "capital": 12987061111497.19,
+      "hours": 1067892412414.7078,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 5047174455.955471,
+      "weekly": 5.921982141776949,
+      "min": 0.006543513006558032,
+      "minimumBound": 0.0064411032197388375,
+      "floor": 0.006543514006558034,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "extra10": {
+      "basketPop": 8091735523.999987,
+      "h": 4972500516430.327,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 4896623144423.574,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 5288908341.180823,
+      "weekly": 27.1541538072349,
+      "min": 0.007925770654956298,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.007925771654956299,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "extra20": {
+      "basketPop": 8091735523.999987,
+      "h": 9180202988910.326,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 9040286552463.576,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 4656871108.223225,
+      "weekly": 50.13278013576254,
+      "min": 0.007925770654956298,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.007925771654956299,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "ample": {
+      "basketPop": 8091735523.999987,
+      "h": 997461828966.7355,
+      "mj": 498551749936787.8,
+      "power": 34824236714747.31,
+      "carbon": 25036837641254.777,
+      "capital": 7554667781517.565,
+      "hours": 982048229321.2517,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 4215996175.9514766,
+      "weekly": 5.445934448821287,
+      "min": 0.003729746373100469,
+      "minimumBound": 0.0037089330597746646,
+      "floor": 0.0037297473731004696,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "france": {
+      "basketPop": 8091735523.999987,
+      "h": 751606068071.1698,
+      "mj": 230057555083224.06,
+      "power": 17171559802562.992,
+      "carbon": 13911640582083.297,
+      "capital": 6029249978928.475,
+      "hours": 739968535582.7269,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 5446517530.828104,
+      "weekly": 4.103484959958684,
+      "min": 0.0075510096887136755,
+      "minimumBound": 0.007484049677508559,
+      "floor": 0.007551010688713678,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "shock": {
+      "basketPop": 8091735523.999987,
+      "h": 764798043950.33,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 752959736383.5771,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 5336059650.736437,
+      "weekly": 4.175527478707283,
+      "min": 0.007925770654956298,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.007925771654956299,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "total": {
+      "basketPop": 8091735523.999987,
+      "h": 764798043950.33,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 752959736383.5771,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 5336231055.169386,
+      "weekly": 4.175527478707283,
+      "min": 0.0,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.007925771654956299,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "pooled": {
+      "basketPop": 8091735523.999987,
+      "h": 764798043950.33,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 752959736383.5771,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7860577663.999986,
+      "served": 6007690922.440142,
+      "weekly": 4.175527478707283,
+      "min": 0.011254610996776694,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.011254611996776695,
+      "linked": 169,
+      "missingFood": 20
+    },
+    "noGrain": {
+      "basketPop": 8091735523.999987,
+      "h": 764798043950.33,
+      "mj": 216306810681141.2,
+      "power": 16365168087745.424,
+      "carbon": 12529378820563.818,
+      "capital": 5626216651746.211,
+      "hours": 752959736383.5771,
+      "workers": 3467824126.2434034,
+      "hoursPop": 7968583476.999985,
+      "coveredPop": 7968583476.999985,
+      "served": 5590739007.540448,
+      "weekly": 4.175527478707283,
+      "min": 0.007832366055158373,
+      "minimumBound": 0.007832367055158376,
+      "floor": 0.007832367055158374,
+      "linked": 0,
+      "missingFood": 0
+    }
+  },
+  "egyptAlternatives": {
+    "base": {
+      "chosen": 0.8955311745774205,
+      "interval": {
+        "iso": "EGY",
+        "lo": 0.8955311667843987,
+        "hi": 0.8955311952229313,
+        "cert": [
+          {
+            "primal": 102.57035353771185,
+            "dual": 102.57035353770334,
+            "gap": 8.512301974406e-12,
+            "maxViolation": 2.3283064365386963e-10,
+            "stationarity": 1.1368683772161603e-13,
+            "variables": 5831,
+            "constraints": 4896
+          },
+          {
+            "primal": -102.57035679494116,
+            "dual": -102.57035679495311,
+            "gap": 1.1951328815484885e-11,
+            "maxViolation": 2.3283064365386963e-10,
+            "stationarity": 1.7053025658242404e-13,
+            "variables": 5831,
+            "constraints": 4896
+          }
+        ]
+      },
+      "served": 5336063575.97455
+    },
+    "closed": {
+      "chosen": 0.896029242421286,
+      "interval": {
+        "iso": "EGY",
+        "lo": 0.8960291983221345,
+        "hi": 0.8960293361177623,
+        "cert": [
+          {
+            "primal": 102.62739596436678,
+            "dual": 102.62739596428582,
+            "gap": 8.095923931250582e-11,
+            "maxViolation": 2.9103830456733704e-11,
+            "stationarity": 4.547473508864641e-13,
+            "variables": 5831,
+            "constraints": 4896
+          },
+          {
+            "primal": -102.62741174689539,
+            "dual": -102.62741174685652,
+            "gap": 3.886668764607748e-11,
+            "maxViolation": 2.9103830456733704e-11,
+            "stationarity": 2.842170943040401e-14,
+            "variables": 5831,
+            "constraints": 4896
+          }
+        ]
+      },
+      "served": 5336059650.736437
+    }
+  },
+  "hoursComparison": {
+    "n": 93,
+    "workers": 1949402066.44501,
+    "observed": 41.38952278311172,
+    "trial": 4.120962091649828
+  },
+  "mechanisms": {
+    "1": {
+      "hoursMh": {
+        "base": 39685.60893449689,
+        "net": 2.2831049881206127,
+        "route": 1.7019188720732927,
+        "returnMatch": 0.7504255188323441,
+        "interaction": -0.1692394027923001,
+        "routeShare": 1.6172991706807807,
+        "returnShare": 0.665805817439832
+      },
+      "energyTJ": {
+        "base": 5935957.498726332,
+        "net": 1537.0843495326117,
+        "route": 1047.621030498296,
+        "returnMatch": 571.1966637466103,
+        "interaction": -81.73334471229464,
+        "routeShare": 1006.7543581421487,
+        "returnShare": 530.329991390463
+      }
+    },
+    "10": {
+      "hoursMh": {
+        "base": 39685.60893449689,
+        "net": 1.5739769881183747,
+        "route": 1.5246368720690953,
+        "returnMatch": 0.21857951882702764,
+        "interaction": -0.16923940277774818,
+        "routeShare": 1.4400171706802212,
+        "returnShare": 0.13395981743815355
+      },
+      "energyTJ": {
+        "base": 5935957.498726332,
+        "net": 1533.361427532509,
+        "route": 1046.5573384985328,
+        "returnMatch": 568.5374337472022,
+        "interaction": -81.73334471322596,
+        "routeShare": 1005.6906661419198,
+        "returnShare": 527.6707613905892
+      }
+    },
+    "100": {
+      "hoursMh": {
+        "base": 39685.60893449689,
+        "net": -5.517303011882177,
+        "route": -0.2481831279292237,
+        "returnMatch": -5.099880481167929,
+        "interaction": -0.16923940278502414,
+        "routeShare": -0.33280282932173577,
+        "returnShare": -5.184500182560441
+      },
+      "energyTJ": {
+        "base": 5935957.498726332,
+        "net": 1496.1322075324133,
+        "route": 1035.9204184990376,
+        "returnMatch": 541.9451337466016,
+        "interaction": -81.73334471229464,
+        "routeShare": 995.0537461424246,
+        "returnShare": 501.07846138998866
+      }
+    }
+  },
+  "money": {
+    "constant": {
+      "n": 33,
+      "mae": 0.07910484884970578,
+      "worst": [
+        "DEU",
+        0.40725,
+        0.20124409060767567,
+        0.20600590939232433
+      ]
+    },
+    "labor": {
+      "n": 33,
+      "mae": 0.07860898230532541,
+      "worst": [
+        "BEL",
+        0.4064,
+        0.1950777747950299,
+        0.21132222520497007
+      ]
+    },
+    "energy": {
+      "n": 33,
+      "mae": 0.08058514869422352,
+      "worst": [
+        "DEU",
+        0.40725,
+        0.201888463749656,
+        0.205361536250344
+      ]
+    },
+    "income": {
+      "n": 33,
+      "mae": 0.0601945393489603,
+      "worst": [
+        "LUX",
+        0.20115,
+        0.4154449101966679,
+        0.2142949101966679
+      ]
+    },
+    "combined": {
+      "n": 33,
+      "mae": 0.061658290801739145,
+      "worst": [
+        "LUX",
+        0.20115,
+        0.5349942334176558,
+        0.33384423341765584
+      ]
+    }
+  },
+  "power": {
+    "ciso": {
+      "base": 43630088.050000004,
+      "requested": 43630088.050000004,
+      "served": 43630088.050000004,
+      "short": 0,
+      "actualFuel": 334371580.0,
+      "modelFuel": 314886956.37080806,
+      "comparable": true
+    },
+    "off": {
+      "base": 43630088.050000004,
+      "requested": 43630088.050000004,
+      "served": 43630088.050000004,
+      "short": 0,
+      "actualFuel": 334371580.0,
+      "modelFuel": 319720678.10178465,
+      "comparable": true
+    },
+    "gas80": {
+      "base": 43630088.050000004,
+      "requested": 43630088.050000004,
+      "served": 37390600.974709205,
+      "short": 6239487.075290795,
+      "actualFuel": 334371580.0,
+      "modelFuel": 267497263.99999997,
+      "comparable": false
+    },
+    "monthly": {
+      "base": 43630088.050000004,
+      "requested": 43630088.050000004,
+      "served": 43630088.050000004,
+      "short": 0,
+      "actualFuel": 334371580.0,
+      "modelFuel": 314643400.06456316,
+      "comparable": true
+    }
+  },
+  "validation": {
+    "fuel": {
+      "forecast": 0.012714382027179182,
+      "naive": 0.07694656850928473
+    },
+    "n": 206,
+    "food": {
+      "recent": 34.24690607734803,
+      "trend": 42.19074585635356,
+      "average": 50.15543278084712
+    },
+    "foodN": 181
+  },
+  "paths": {
+    "central": {
+      "coverage": 7968583477.0,
+      "n": 183,
+      "world": {
+        "base": 0.0,
+        "trend": 93133594.74242067,
+        "city": 21001581.2362835,
+        "poly": 50277505.2512646,
+        "stay": 100780454.18600251,
+        "mix": 101124164.58629158
+      },
+      "kenya": {
+        "base": 0.0,
+        "trend": 20485985.443917394,
+        "city": 1914864.1699814103,
+        "poly": 5359535.541918996,
+        "stay": 20485985.443917394,
+        "mix": 20485985.443917394
+      }
+    },
+    "remote": {
+      "coverage": 7968583477.0,
+      "n": 183,
+      "world": {
+        "base": 0.0,
+        "trend": 60149757.7953873,
+        "city": 28039128.010829158,
+        "poly": 49712964.36324496,
+        "stay": 56963402.57902182,
+        "mix": 64714163.0221218
+      },
+      "kenya": {
+        "base": 0.0,
+        "trend": 5739474.21872872,
+        "city": 1914581.9515284735,
+        "poly": 5296010.149021348,
+        "stay": 5204686.4843662605,
+        "mix": 5739474.21872872
+      }
+    },
+    "thin": {
+      "coverage": 7968583477.0,
+      "n": 183,
+      "world": {
+        "base": 0.0,
+        "trend": 28501010.272474647,
+        "city": 27396412.684591893,
+        "poly": 25273771.075189386,
+        "stay": 2761417.823173257,
+        "mix": 29656756.387235384
+      },
+      "kenya": {
+        "base": 0.0,
+        "trend": 1841245.9252284328,
+        "city": 1839846.500025655,
+        "poly": 1462146.5578828398,
+        "stay": 67167.63731323816,
+        "mix": 1841245.9252284328
+      }
+    },
+    "lowMove": {
+      "coverage": 7968583477.0,
+      "n": 183,
+      "world": {
+        "base": 0.0,
+        "trend": 93113806.90948893,
+        "city": 7060281.327467986,
+        "poly": 25293543.387010206,
+        "stay": 100780454.18600251,
+        "mix": 101104376.75335976
+      },
+      "kenya": {
+        "base": 0.0,
+        "trend": 20485985.443917394,
+        "city": 1914864.1699814103,
+        "poly": 5359535.541918996,
+        "stay": 20485985.443917394,
+        "mix": 20485985.443917394
+      }
+    },
+    "fullMove": {
+      "coverage": 7968583477.0,
+      "n": 183,
+      "world": {
+        "base": 0.0,
+        "trend": 93133594.74242067,
+        "city": 28044197.867897257,
+        "poly": 50277505.2512646,
+        "stay": 100780454.18600251,
+        "mix": 101124164.58629158
+      },
+      "kenya": {
+        "base": 0.0,
+        "trend": 20485985.443917394,
+        "city": 1914864.1699814103,
+        "poly": 5359535.541918996,
+        "stay": 20485985.443917394,
+        "mix": 20485985.443917394
+      }
+    }
+  },
+  "kenyaStayVsPoly": 43,
+  "roads": {
+    "mid": {
+      "base": 165.1,
+      "candidate": [
+        {
+          "available": 100000,
+          "start": [
+            114.52500000000003,
+            30.674999999999997
+          ],
+          "km": 9.534257681466299,
+          "upstream": 141.0,
+          "alternative": 147.1972674929531,
+          "installedMJ": 78312614.24155179,
+          "installedH": 74971.40542094309,
+          "breakEvenTonnes": 156226.3793504433,
+          "netMJ": -28184963.22182049
+        }
+      ]
+    },
+    "busy": {
+      "base": 165.1,
+      "candidate": [
+        {
+          "available": 200000,
+          "start": [
+            114.52500000000003,
+            30.674999999999997
+          ],
+          "km": 9.534257681466299,
+          "upstream": 141.0,
+          "alternative": 147.1972674929531,
+          "installedMJ": 78312614.24155179,
+          "installedH": 74971.40542094309,
+          "breakEvenTonnes": 156226.3793504433,
+          "netMJ": 21942687.79791081
+        }
+      ]
+    },
+    "ration": {
+      "base": 165.1,
+      "candidate": [
+        {
+          "available": 89729.9265465802,
+          "start": [
+            114.52500000000003,
+            30.674999999999997
+          ],
+          "km": 9.534257681466299,
+          "upstream": 141.0,
+          "alternative": 147.1972674929531,
+          "installedMJ": 78312614.24155179,
+          "installedH": 74971.40542094309,
+          "breakEvenTonnes": 156226.3793504433,
+          "netMJ": -28184963.22182049
+        }
+      ]
+    },
+    "kenya": {
+      "base": 254.5,
+      "candidate": [
+        {
+          "available": 100000,
+          "start": [
+            36.875,
+            -1.3250000000000028
+          ],
+          "km": 10.220153733074897,
+          "upstream": 226.7,
+          "alternative": 233.34309992649867,
+          "installedMJ": 83946436.4743873,
+          "installedH": 80364.86054663504,
+          "breakEvenTonnes": 141707.2920194702,
+          "netMJ": -24707116.268583573
+        }
+      ]
+    },
+    "peru": {
+      "base": 782.1,
+      "candidate": [
+        {
+          "available": 100000,
+          "start": [
+            -72.07499999999999,
+            -14.225000000000009
+          ],
+          "km": 41.20783065816076,
+          "upstream": 564.4,
+          "alternative": 591.1850899278045,
+          "installedMJ": 338473434.83666277,
+          "installedH": 324032.46083814785,
+          "breakEvenTonnes": 63317.930243797986,
+          "netMJ": 196088313.3654847
+        }
+      ]
+    }
+  },
+  "access": {
+    "n": 214,
+    "gapN": 87,
+    "frozenAll": 1.0710280373831775,
+    "frozenGap": 2.388505747126437,
+    "trendAll": 0.8740186915887845,
+    "trendGap": 1.9039080459770104
+  },
+  "hashes": {
+    "sensitivity.json.gz": "019e4feff63e531f3181dd1c8c1e71c40569bf777904ae514523021846958b1f",
+    "value.json.gz": "a46934d88a2113d3c5bc6fc075d9ae03b7a51f63040e1b4bcf66b7563f6bcd1f",
+    "household.json.gz": "43341f6999f0b4ee80dfda13a9262bcc77d834d178514f541f163e47c4b58abc",
+    "chain.json.gz": "fb6c3be15bf97fd746a770cb6e41e7fab29742c483f6f34a0252f48592d9d7d9",
+    "paths-thin.json.gz": "5e2e081a5fd3251ae8a642b75f78f79aa41a8268c38fff1a0f27d5449b8743f2",
+    "access.json.gz": "f9c754d2899d7b5daae217ed94d0ebfa7e31ae8aba551f3660d3fac7e1828baf",
+    "paths-fullMove.json.gz": "1ef3e412799e74d27b07c696e725f3f88efcb985dbbcfc4f354ab565e1d2cfa3",
+    "paths-central.json.gz": "7818b0c3bb911dc4671a8085501a880cd2dcd3c2c22d6a2df81a2d87618a08db",
+    "dispatch.json.gz": "7608261cb3c62b92311172f49c0bb47c63f59cc69e110ad4bb50c7bd2188a4bb",
+    "holdout.json.gz": "5c01d97c9a3200dd8a4da769999b73fc3d8b548ff2864ba82821d654d6691ece",
+    "living.json.gz": "2be15da93ada5fa8a6c90f7b15d8be296982a30ae9ecf45120938868ab03901f",
+    "paths-remote.json.gz": "0f757181f4414ae7aacd121486e267d8a249d30147158f0e6cef48aa0bd219cc",
+    "reality.json.gz": "65d24750c5003054fa27be42c7792ebef6bd1dd58d78b5c7af009c29c10457a5",
+    "roads.json.gz": "434bcadf1aab519252dd8f15a1f8a7c60a0015112d2b9a403f693c9d82237d74",
+    "power.json.gz": "89c3c3bc7f2733f1b0ea99a16ad8c5096bfb803b8fcd0cac7b56b95681ebf2b9",
+    "paths-lowMove.json.gz": "cd87fc8ef71a8557e567214c593c218d3d8f37949f2ed3278b530a8d0dc33000"
+  },
+  "model": {
+    "smelter.py": "34bfbafffc23c018d0187687532f54d70c3a1b5c20e8049d2a12be01451aedf7",
+    "chain.py": "dd424ac3d530602164e6359b12ddf3686f23dabd95fbdc9c9370234c44f78fa2",
+    "dispatch.py": "9502daf193e70123cf276e6f750ee67a57f29a9b9402c7936784c3c8a5c86b12",
+    "plants.py": "a5982f847d8acdf0630572da4224da0ea0b3347f9ea167d46c23015aca3888fa",
+    "living.py": "ee37466a9a0789c9fcd9993c07186d6567ff2e825ec838b76a4f7c9ffe38a34f",
+    "money.py": "da50bc03ba7c4e76fa0bfc6577c696ab8e80a9794ef438d7be995d0232af83ee",
+    "spatial.py": "53b9e5939d92a64d95e8828034a77a2b8e2d78cd6507f977fed07cd82d07f6a8",
+    "experiment.py": "ab2ec7ac0068ef1d2a7b4dc7f9f9625512eca0c5aafd384744c0b0baec767ca9",
+    "road.py": "f8930a6cebe592c6650bda1c49676bb6c6f394f9b9c6178f470ae575707f0df9",
+    "future.py": "2c1a6046e808518bfa897e1404a242e8db1ecedebb55b36b330a3d40b9b00f69",
+    "evidence.py": "0672ea9aea028a71165f284dd6af19c05c278799c6cc429f3ba6ce65f86ab2e4",
+    "extract.py": "067ddd6757598a94e5374f11abf2afb7010e01add8cceaa6cb3c3b939e577757"
+  }
+}
