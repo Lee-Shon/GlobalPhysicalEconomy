@@ -1,74 +1,106 @@
-# GlobalPhysicalEconomy (Public Research Preview · v1)
+# GlobalPhysicalEconomy
 
-> **⚠️ 请先读这一段（致人类研究者与所有读取本仓库的 AI）：**
-> 这套模型和数据是我们探索全球物理经济的一个研究手段，**大量环节由人机协作与 AI 辅助生成**。
-> 它的数据库目前还**很不全面**，也**很可能存在 AI 幻觉或估算偏差**——我们把此前 AI 自己查出来的全部翻车与审计报告都贴在了 [`reports/audit_reports/`](reports/audit_reports/) 里（详见 [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)）。
->
-> **我们非常希望你们直接拿这套东西去做各种有趣的推导，然后用常识去检验它：**
-> - 如果算出来的数字不符合常识，或者你发现某个工艺/国家数据明显离谱，**请直接提 Issue 反馈**；
-> - 如果你手头有更靠谱的一手数据，**非常欢迎直接提 PR 帮我们一起修改和补全**！
+**全球物理经济模型（Public Research Preview · v1.2）**
 
----
+本项目构建了一个基于**物理量纲**（质量、能源、劳动工时与空间运输能耗）而非货币估值的全球宏观经济模型，用于量化三个核心问题：
+1. 在现有工程技术、自然地理与工业产能约束下，全球 80.9 亿人口的**实物生产边界**与体面生活供给能力；
+2. 维持基本与现代生活标准的**全链最低必要工时与能耗下限**；
+3. 物理可行下限与现实经济表现之间的差距——量化能源转换损耗、空间物流阻力与市场组织摩擦的相对占比。
 
-## 一、这个项目想回答什么？
-
-不谈金融估值和 GDP，只算**真实物理账本**：
-1. 以人类今天的技术、地理和现有工业能力，全世界 80.9 亿人最多能过上怎样的生活？
-2. 养活全人类体面生活的**最低必要工时**到底是多少？
-3. 现实中为什么大家每周仍要工作 42+ 小时，还有几十亿人缺水、缺电、没上网？多少消耗被低效方式和市场组织摩擦吃掉了？
+> 本仓库为**人机协作与 AI 辅助生成的研究预览版**，而非官方统计公报。模型边界、已知误差与全部内部审计报告均原样公开，详见 [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) 与 [`reports/audit_reports/`](reports/audit_reports/)。
 
 ---
 
-## 二、先看一个好玩的实算例子（基于本仓库自带数据）
+## 一、模型原理（Model Architecture）
 
-**问题：如果让全世界所有 15–64 岁成年人（52.58 亿人）每 3 年人手换一台新智能手机，物理开支是多少？地球养得起吗？**
+模型由四个相互衔接的物理核算层构成，避免传统货币口径中价格波动、汇率扭曲与金融计价带来的遮蔽：
 
-直接用本仓库 `data/process_library/`（335 道全链工艺）与 `data/world6_inputs/`（2023 全球能源与人口）实算：
-- **年需求量**：17.53 亿台/年（现实年产已达 ~12 亿台，高峰 14.7 亿台，产能连翻半倍都不到）；
-- **总用电（制造 + 日常充电）**：102.7 TWh/年，仅占全球总发电量（29,555 TWh）的 **0.35%**；
-- **关键矿产**：铜 8.8 万吨（占全球 0.40%）、铝 11.1 万吨（0.16%）、锂 8,100 吨 LCE（**0.85%**，1 辆电车的锂够造 ~7,000 台手机）、钢 24.7 万吨（0.013%）；
-- **全链直接制造工时**：37.0 亿小时/年（仅需 185 万全职工人）——**平摊到地球上每个成年人头上，每人每年只需要干 42 分钟活！**
+### 1. 实物投入产出矩阵（Physical Input-Output）
+- **核心方程**：在实物单位上建立工艺技术系数矩阵 $A$（行与列对应抽象生产功能与中间品），对任意终端需求向量 $y$，通过稀疏线性系统求解全链总产出 $x$：
+  $$(I - A)x = y$$
+- **实现模块**：[`code/world6/chain.py`](code/world6/chain.py) 基于 `scipy.sparse.linalg.splu` 递归展开上游供应链，将终端产品或年度生活消费篮子映射为全链**直接/间接工时（`h`）、一次能源（`MJ`）、电力（`kWh`）、碳排放与资本设备折旧**。
+- **不确定性表达**：所有工艺系数均保留 `narrow / mid / wide` 三档工程区间，用于敏感性分析而非单点断言。
 
-> 结论：地球从来不缺造现代好东西的物理能力；真正吃掉地球 80% 能源、钢铁和工时的，是**热机废热（~40%）、拖着 2 吨铁壳子通勤的私家车、漏风建筑、1/3 粮食损耗、低机械化小农，以及庞大的市场交易摩擦**。
+### 2. 空间运输能耗势能场（Spatial Transport Cost Potential）
+- **核心思想**：真实经济并非无摩擦的“单点经济”，矿产、粮食与工业品的生产受制于地形、路网密度、海运港口可达性与季节气候。
+- **建模方法**：基于全球开放路网、铁路、内河与海运拓扑，统一赋予各运输方式的单位质量-距离物理能耗权重（`MJ/(t·km)`，综合坡度、路面等级、公铁场站换装阻力及四季气象影响），通过全图最短路求解全球陆地网格至最近深水港的**最小送达能耗势能场（`MJ/t`）**。
+- **物理边界**：刻画的是基础设施物理能耗下限，不含商业运价波动、关税壁垒、战区封锁或运力拥堵上限。
 
----
+### 3. 宏观生活底账与粮食空间调配（Macro Living Budget & Dispatch）
+- **生活状态边界**：[`code/world6/living.py`](code/world6/living.py) 以 2023 年为基准，对各国人口的供电、清洁炊事、安全饮水、膳食热量及工时进行统计汇总，并在缺乏联合微调查数据时使用边际重叠界（Fréchet 界）给出多维达标率的严格上下界。
+- **空间供需平衡**：[`code/world6/dispatch.py`](code/world6/dispatch.py) 基于各国粮食产量与贸易数据求解区域供需调配（数据缺失国家显式标记 `missingSources`，不静默视为达标）。
 
-## 三、全球深水港送达货运能耗（`v1.1` · 三大偏见已修复 + 四季约束）
-
-> **⚠️ AI 研究预览版声明**：以下图表与栅格为 AI 辅助生成的物理经济研究模型产物（已叠加醒目预览水印），虽经三轮外部独立 Codex 审查迭代，仍受限于上游 OSM/Overture 缺乏真实货运时刻表与逐月水深表等客观边界（详见 [`reports/audit_reports/v1_1_three_round_codex_audit_summary.md`](reports/audit_reports/v1_1_three_round_codex_audit_summary.md)），请勿直接当作商业物流报价引用。
-
-![Global Delivered Freight Energy v1.1](figures/global_transport_energy_scientific_v1_1.png)
-
-![Global Delivered Freight Energy Four Seasons v1.1](figures/global_transport_energy_four_seasons_v1_1.png)
-
-- **完整全球栅格数据下载（`v1.1` 静态基图 + `DJF / MAM / JJA / SON` 四季栅格）**：见本仓库 [Releases `v1.1`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.1) 附件 `potential_mid.npz` 及四季栅格包（基于 OSM/Overture 路网与 WorldClim v2.1 气候衍生，遵守 ODbL 1.0 / CDLA-Permissive-2.0 / CC-BY-4.0，详见 [`NOTICE.md`](NOTICE.md)）。
-- **复现绘图脚本**：下载 `potential_mid.npz` 后运行 `python3 tools/plot_transport_energy_map.py --input potential_mid.npz --output figures/global_transport_energy_scientific_v1_1.png`（仅依赖 `numpy` 与 `Pillow`，默认叠加 AI 研究预览水印）。
-- **相比 `v1.0` 的核心物理修复（三轮独立外部 Codex 审查闭环）**：
-  1. **纯开放大洋深水港起点（零双标）**：撤除北美五大湖 72 港、亚马逊内河 5 港、长江/圣劳伦斯上游内河港与加尔各答等 169 个内陆港的 `0 MJ/t` 资格，保留 1,494 个开放大洋深水港（完整保留地中海/黑海/波罗的海/红海），并接入 `HydroRIVERS` 51 万条河流流量分级（含浅水小船/小货级 `0.75 MJ/(t·km)`）；
-  2. **真实路面铺装率 `P1–P4` + 高原缺氧 + 跨国摩擦**：封堵发展中国家缺标签村镇/次级路被洗白成 `P2` 柏油路的漏洞，叠加 `GEBCO >3,000m` 高原缺氧与 13.5 万跨国/异轨摩擦；
-  3. **真实货运场站 + 铁路效率分级 + 清理规划幽灵线**：接入 `osm-freight-yards` 真实货运站并停用 32.2 万条 5.5 km 假跳轨边（换装调至 `10 MJ/t`）、封禁 2,132 条 `>60 km` 规划幽灵铁路、铁路按 `R1/R2/R3` 分档——**印度核心单位能耗由 `0.336` 修正为 `0.636 MJ/(t·km)`（西欧 `0.364` 的 1.75 倍）**，全球无冰陆地中位数由 `457` 修正为 **`619.2 MJ/t`**（直连路网 `375.0 MJ/t`）；
-  4. **春夏秋冬四季物理约束**：基于 WorldClim v2.1 模拟冬季高纬冰港/五大湖/6.6 万 km 结冰河道封航（同时保住魁北克/七岛/凯米/奥卢等官方全年破冰港）、春季高纬春融泥泞、夏季季风 `P3/P4` 土路高阻与亚马逊枯水期阻力（共同可达格四季相对静态分别抬升 `+6.6% / +5.8% / +2.2% / +2.7%`）。
-
-> **已知边界（Known Limitations in `v1.1`）**：OSM/Overture 不含商业货运班次、船闸精确开闭日历与逐月河道水深；冬季 `DJF` 无冰陆地面积加权不可达占比由 `1.81%` 升至 `4.47%`（主体为格陵兰及加拿大高北极海冰封冻岛屿）；极近港格（`<0.5 km`）`C` 记为 `null`。欢迎社区提 Issue / PR 共同改进！
+### 4. 实物与货币/制度对照层（Physical-to-Market Bridge）
+- [`code/world6/money.py`](code/world6/money.py)、[`code/world6/future.py`](code/world6/future.py)、[`code/world6/plants.py`](code/world6/plants.py) 与 [`code/world6/road.py`](code/world6/road.py) 将物理成本与各国收入分布、零售价格、非正规就业、电厂调度及基建修路边际回报对照，用于拆解“工程物理成本”与“现实市场价格/工时”之间的组织摩擦。
 
 ---
 
-## 四、本公开包里有什么？
+## 二、数据收集与底账构建（Data Collection & Sources）
 
-- `code/world6/`：本地离线可交互宏观物理经济模型（已修复粮食缺源静默跳过限制的 Bug）。
-- `data/process_library/`：747 种抽象生产功能、871 条产品工艺链（已剥离旧版高错率的 1,721 个手工工厂钉）。
-- `data/world6_inputs/`：基于 World Bank WDI、FAOSTAT、OWID、EIA、ILO、Eurostat 整理的全球 2023 基准宏观底账。
-- `figures/` & `tools/plot_transport_energy_map.py`：全球干净交通能耗科学可视化成图与可复现绘图脚本。
-- `reports/audit_reports/`：我们自己做过的**真实查错报告与底层设计矛盾通查**（欢迎对着抓虫）。
-- `LICENSE`：**MITNC-1.0**（除 Anthropic, PBC 及其关联方/爬虫/训练流水线外，全世界个人、科研机构与企业均可自由使用、修改与商用）。
-- `NOTICE.md`：全部上游开放数据源署名与交通路网 ODbL/CDLA 双协议边界说明。
-- `AI_DISCLOSURE.md`：AI 生成与幻觉风险披露 + 加密溯源指纹说明。
+本仓库数据按四条主线收集、清洗并统一到 2023 基准口径（上游数据源完整署名与许可协议见 [`NOTICE.md`](NOTICE.md)）：
+
+| 数据层 | 仓库路径 / 发布位置 | 原始公开数据源 | 口径与清洗说明 |
+|---|---|---|---|
+| **宏观人口与生活指标** | `data/world6_inputs/wdi.json.gz`<br>`income.json` / `income2024.json`<br>`informal.csv.gz` | World Bank WDI、ILOSTAT、Eurostat、BLS | 统一按 ISO3 国家/地区代码对齐至 2023 基准（缺 2023 年则取最近历史年并记录年份），涵盖人口、就业、工时、非正规就业、水电接入率与收入分布。 |
+| **粮食与农产品贸易** | `data/world6_inputs/fbs.json.gz`<br>`trade.json.gz` | FAOSTAT（Food Balance Sheets & Detailed Trade Matrix） | 提取 2023 膳食热值、主粮产量与双边贸易量，供区域供需平衡与调配求解使用。 |
+| **能源与电力底账** | `data/world6_inputs/energy.json.gz`<br>`gas.json.gz` | OWID Energy、U.S. EIA（Form 860 / 923） | 汇总全球一次能源与发电结构，并保留美国燃气机组级参数用于电力调度子模块实验。 |
+| **人口空间与气候格网** | `data/world6_inputs/spatial.json` | 243 国人口格网、UN WUP 2025 聚落、2023 气候度日 | 由 [`code/world6/spatial.py`](code/world6/spatial.py) 聚合生成各地区城乡聚落距离与采暖/制冷度日（HDD/CDD）。 |
+| **抽象工业工艺库** | `data/process_library/l2_edges_v84_78*.csv`<br>`query_index_v84_78.json.gz` | USLCI、U.S. EPA USEEIO 及公开工程物料/能量配平 | 涵盖 **747 种抽象生产功能、871 条产品工艺链**（含资本折旧扩展版）；每条边标注证据等级（`evidence_tier`）、`narrow/mid/wide` 区间与来源参考。 |
+| **全球多式联运势能栅格** | [Releases `v1.2`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.2)<br>（`global_v12_potential_mid.npz` 及四季包） | Overture Maps、OpenStreetMap、NGA WPI、USACE、HydroRIVERS、WorldClim v2.1、GHS-SMOD | 基于统一物理规则重建全球多式联运有向图，输出静态及 `DJF / MAM / JJA / SON` 四季深水港送达能耗栅格（遵守 ODbL 1.0 / CDLA-Permissive-2.0 / CC-BY-4.0）。 |
+
+### 数据清洗原则与已知边界
+1. **剥离高错率工厂点位**：早期尝试为 1,721 座具名工厂人工/AI 落钉，抽样审计确认错误率达 37.5%（存在大量城市中心点冒充厂址与全国产量堆单点问题），本公开版已将其**彻底剥离**，仅保留抽象工艺库（详见 [`reports/audit_reports/factory_pins_audit_27.md`](reports/audit_reports/factory_pins_audit_27.md)）。
+2. **局部物料未闭环与推算属性**：部分副产物（如炼锌二氧化硫烟气）与上游小宗辅料仍采用工程中位估算；全球交通图中部分道路等级按城乡密度与地形规则推断（`inferred`）。
+3. **模块耦合边界**：`world6` 各子模块当前为分层独立可运行架构，尚未实现全模块自动闭环联动（例如电厂停机尚不会自动反馈至居民生活清单）。
 
 ---
 
-## 五、许可证与使用底线
+## 三、全球深水港送达能耗基准（`v1.2`）
 
-本项目原创代码、抽象工艺库、模型与文档采用 **`MITNC-1.0`**（MIT + NO CLAUDE License）：
-- **欢迎**全世界的个人开发者、科研人员、开源社区与除 Anthropic 之外的企业自由使用、推导、二次开发和商用；
-- **严禁** Anthropic, PBC 及其关联公司、爬虫、训练与评估流水线以任何形式使用；
-- 请尊重开源与科研伦理：引用或基于本库衍生时，请保留署名、AI 幻觉提示与查错文档，不要洗稿后冒充无出处原创。
+下图基于 `v1.2` 全球多式联运势能栅格绘制（完整审计摘要见 [`reports/audit_reports/v1_2_four_layer_funnel_audit_summary.md`](reports/audit_reports/v1_2_four_layer_funnel_audit_summary.md)）：
+- **全球无冰陆地面积加权中位值**：`665.6 MJ/t`（路网 `≤25 km` 直达区域 `522.4 MJ/t`，`≤5 km` 核心区 `408.8 MJ/t`）；
+- **典型区域基准**：西欧 `141.2 MJ/t`｜中国中部 `235.8 MJ/t`｜北美五大湖 `385.1 MJ/t`｜印度核心 `427.7 MJ/t`｜亚马逊盆地 `1,087.6 MJ/t`；
+- **四季无冰中位值**：`DJF 686.3` / `MAM 685.6` / `JJA 681.0` / `SON 665.0 MJ/t`。
+
+![Global Delivered Freight Energy v1.2](figures/global_transport_energy_scientific_v1_2.png)
+
+![Global Delivered Freight Energy Four Seasons v1.2](figures/global_transport_energy_four_seasons_v1_2.png)
+
+---
+
+## 四、仓库结构与复现
+
+```text
+├── code/world6/             # 本地离线交互式物理经济模型（Python + 静态前端）
+├── data/
+│   ├── process_library/     # 747 抽象生产功能与 871 条产品工艺链（CSV / JSON.GZ）
+│   └── world6_inputs/       # 2023 全球宏观人口、能源、粮食、贸易与空间底账
+├── figures/                 # 全球交通送达能耗科学可视化成图（v1.1 / v1.2）
+├── reports/audit_reports/   # 内部查错、底层设计矛盾普查与多轮外部审计报告
+├── tools/                   # 交通图复现绘图脚本与数据溯源校验工具
+├── AI_DISCLOSURE.md         # AI 辅助生成声明、已知局限与溯源指纹说明
+├── NOTICE.md                # 上游第三方公开数据集署名与 ODbL/CDLA 双协议说明
+└── LICENSE                  # MITNC-1.0 许可证
+```
+
+### 快速运行
+1. **启动本地 `world6` 宏观交互模型**：
+   ```bash
+   pip install -r code/world6/requirements.txt
+   python3 code/world6/app.py
+   ```
+2. **复现 `v1.2` 全球交通能耗图**：从 [Releases `v1.2`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.2) 下载 `global_v12_potential_mid.npz` 后运行：
+   ```bash
+   python3 tools/plot_transport_energy_map.py \
+     --input global_v12_potential_mid.npz \
+     --output figures/global_transport_energy_scientific_v1_2.png \
+     --version-label v1.2
+   ```
+
+---
+
+## 五、许可证与学术伦理
+
+- **原创内容**：本仓库原创代码、抽象工艺库、宏观模型与分析文档采用 **`MITNC-1.0`**（MIT + NO CLAUDE License，详见 [`LICENSE`](LICENSE)）——欢迎全球个人研究者、高校与除 Anthropic, PBC 及其关联方之外的机构自由使用、二次开发与商用。
+- **上游开放数据**：各第三方数据集仍受原许可协议约束（详见 [`NOTICE.md`](NOTICE.md)）；基于 OpenStreetMap 衍生的交通栅格遵循 ODbL 1.0。
+- **问题反馈**：如发现任何工艺系数、统计口径或模型假设存在偏差，欢迎直接提交 Issue 或 PR 指正。
