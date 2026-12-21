@@ -33,25 +33,23 @@
 
 ---
 
-## 三、全球深水港送达货运能耗（`clean-transport-v1`）
+## 三、全球深水港送达货运能耗（`v1.1` · 三大偏见已修复 + 四季约束）
 
-> **⚠️ 预告图已主动撤回重制**：因复核发现 `v1.0` 栅格存在下方 3 项严重系统性偏见（内河港误作海平面、印度与欧洲单位能耗打平、未计入雨季/冻季季节性封路），为避免未经修正的图被断章取义传播，首页预览图已暂时撤回；待 `v1.1` 修复并叠加醒目 AI 研究预览水印后再重新发布。
+> **⚠️ AI 研究预览版声明**：以下图表与栅格为 AI 辅助生成的物理经济研究模型产物（已叠加醒目预览水印），虽经三轮外部独立 Codex 审查迭代，仍受限于上游 OSM/Overture 缺乏真实货运时刻表与逐月水深表等客观边界（详见 [`reports/audit_reports/v1_1_three_round_codex_audit_summary.md`](reports/audit_reports/v1_1_three_round_codex_audit_summary.md)），请勿直接当作商业物流报价引用。
 
-- **完整全球栅格数据下载（289.5 MB，19 个 `0.05°` 图层）**：见本仓库 [Releases `v1.0`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.0) 附件 `potential_mid.npz`（含 `raster_manifest.json` 与 `global_coverage_stats.json`；该栅格基于 OSM/Overture 路网衍生，遵守 ODbL 1.0 / CDLA-Permissive-2.0，详见 [`NOTICE.md`](NOTICE.md)）。
-- **复现绘图脚本**：下载 `potential_mid.npz` 后运行 `python3 tools/plot_transport_energy_map.py --input potential_mid.npz --output figures/global_transport_energy_scientific_v1.png`（仅依赖 `numpy` 与 `Pillow`）。
-- **为什么这样画才算科学可视化**：
-  1. **等面积投影（Equal Earth）**：消除经纬度直出图把南极/北极拉大数倍的面积失真；
-  2. **面积加权（`cos φ`）统计**：去除南极后，无冰陆地真实中位数是 **457 MJ/t**、直连路网陆地是 **277 MJ/t**，而非被极地拉偏的原始格点中位数 **864 MJ/t**；
-  3. **感知均匀色阶 + 对数（`log2`）物理刻度**：采用色盲友好的反向 Inferno 色带（亮=低耗、暗=高耗，灰度打印亦单调可读），每档代表能耗翻倍（`40 → 80 → 160 → 320 → 640 → 1,280 → 2,560+ MJ/t`），沿海港口带与内陆干线层次清晰；
-  4. **诚实标出外推与不可达区域**：距已测路网 >25 km 的荒漠/雨林/高原/极地采用斜线降饱和标注，不把外推伪装成实测。
+![Global Delivered Freight Energy v1.1](figures/global_transport_energy_scientific_v1_1.png)
 
-> **⚠️ 已知系统性偏见（Known Systematic Biases in `v1.0` Raster — 正在修复中）**
-> 本版 `potential_mid.npz` 经人工可视化复核后，已确认存在以下 **3 项严重系统性偏见**，请所有使用者切勿直接当成无偏真实值引用：
-> 1. **内河港 / 内陆湖港被误当成 `0 MJ/t` 大洋海平面起点（严重双标）**：上游直接沿用世界港口索引（WPI）名单，导致**北美五大湖 71 个内陆湖港**（最深至距大西洋 3,700 km、海拔 183 m 的 Duluth）、**南美亚马逊河深处**（距大西洋 3,700 km 的秘鲁伊基托斯 Iquitos、1,500 km 的玛瑙斯 Manaus）以及湄公河/昭披耶河内河港均被当成了 `0 MJ/t` 大洋起点；而中国长江仅算至南京（武汉/宜昌/重庆未计）。**统一口径必须禁止任何内河/内陆湖港充当海平面起点**，内河/湖航道必须单独计入真实船运与过闸能耗。
-> 2. **全球铁路一刀切理想化 + 极低换装成本，导致印度单位能耗离谱地与西欧打平**：本版实测中，印度核心区单位里程能耗（`0.391 MJ/t·km`）居然略低于西欧/中欧（`0.404 MJ/t·km`）。原因是算法把全球所有 OSM 铁路线统一按理想物理牵引能耗（`~0.25 MJ/t·km`）计算，未区分电气化重载复线与老旧拥堵低速单线/实际货运能力，且公铁换装费（`mid` 档仅 `~1–2 MJ/t`）过低，使最短路瞬间绕开公路土路惩罚。
-> 3. **OSM 缺失路面材质（`surface`）标签严重低估发展中国家土路/碎石路损耗**：在印度等地区，大量现实中的土路、简易碎石路在 OSM 中未标注 `surface=unpaved/dirt`，算法将其按默认铺装/次级路估算，系统性压低了地面运输能耗；同时各国 WPI 港口录入密度不均（如中国东部 46 港 vs 印度半岛 27 港）亦拉偏了区域到港距离。
->
-> **欢迎社区直接在 Issues / PR 中提出更严谨的全球海岸深水港边界、真实铺装率/路基分档与铁路货运效率修正方案！**
+![Global Delivered Freight Energy Four Seasons v1.1](figures/global_transport_energy_four_seasons_v1_1.png)
+
+- **完整全球栅格数据下载（`v1.1` 静态基图 + `DJF / MAM / JJA / SON` 四季栅格）**：见本仓库 [Releases `v1.1`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.1) 附件 `potential_mid.npz` 及四季栅格包（基于 OSM/Overture 路网与 WorldClim v2.1 气候衍生，遵守 ODbL 1.0 / CDLA-Permissive-2.0 / CC-BY-4.0，详见 [`NOTICE.md`](NOTICE.md)）。
+- **复现绘图脚本**：下载 `potential_mid.npz` 后运行 `python3 tools/plot_transport_energy_map.py --input potential_mid.npz --output figures/global_transport_energy_scientific_v1_1.png`（仅依赖 `numpy` 与 `Pillow`，默认叠加 AI 研究预览水印）。
+- **相比 `v1.0` 的核心物理修复（三轮独立外部 Codex 审查闭环）**：
+  1. **纯开放大洋深水港起点（零双标）**：撤除北美五大湖 72 港、亚马逊内河 5 港、长江/圣劳伦斯上游内河港与加尔各答等 169 个内陆港的 `0 MJ/t` 资格，保留 1,494 个开放大洋深水港（完整保留地中海/黑海/波罗的海/红海），并接入 `HydroRIVERS` 51 万条河流流量分级（含浅水小船/小货级 `0.75 MJ/(t·km)`）；
+  2. **真实路面铺装率 `P1–P4` + 高原缺氧 + 跨国摩擦**：封堵发展中国家缺标签村镇/次级路被洗白成 `P2` 柏油路的漏洞，叠加 `GEBCO >3,000m` 高原缺氧与 13.5 万跨国/异轨摩擦；
+  3. **真实货运场站 + 铁路效率分级 + 清理规划幽灵线**：接入 `osm-freight-yards` 真实货运站并停用 32.2 万条 5.5 km 假跳轨边（换装调至 `10 MJ/t`）、封禁 2,132 条 `>60 km` 规划幽灵铁路、铁路按 `R1/R2/R3` 分档——**印度核心单位能耗由 `0.336` 修正为 `0.636 MJ/(t·km)`（西欧 `0.364` 的 1.75 倍）**，全球无冰陆地中位数由 `457` 修正为 **`619.2 MJ/t`**（直连路网 `375.0 MJ/t`）；
+  4. **春夏秋冬四季物理约束**：基于 WorldClim v2.1 模拟冬季高纬冰港/五大湖/6.6 万 km 结冰河道封航（同时保住魁北克/七岛/凯米/奥卢等官方全年破冰港）、春季高纬春融泥泞、夏季季风 `P3/P4` 土路高阻与亚马逊枯水期阻力（共同可达格四季相对静态分别抬升 `+6.6% / +5.8% / +2.2% / +2.7%`）。
+
+> **已知边界（Known Limitations in `v1.1`）**：OSM/Overture 不含商业货运班次、船闸精确开闭日历与逐月河道水深；冬季 `DJF` 无冰陆地面积加权不可达占比由 `1.81%` 升至 `4.47%`（主体为格陵兰及加拿大高北极海冰封冻岛屿）；极近港格（`<0.5 km`）`C` 记为 `null`。欢迎社区提 Issue / PR 共同改进！
 
 ---
 

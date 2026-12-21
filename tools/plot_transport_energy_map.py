@@ -120,6 +120,7 @@ def load_font(size: int, bold: bool = False, mono: bool = False):
         candidates = [
             "/System/Library/Fonts/SFNSMono.ttf",
             "/System/Library/Fonts/Menlo.ttc",
+            r"C:\Windows\Fonts\consola.ttf",
         ]
     elif bold:
         candidates = [
@@ -127,6 +128,8 @@ def load_font(size: int, bold: bool = False, mono: bool = False):
             "/System/Library/Fonts/Hiragino Sans GB.ttc",
             "/System/Library/Fonts/HelveticaNeue.ttc",
             "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+            r"C:\Windows\Fonts\msyhbd.ttc",
+            r"C:\Windows\Fonts\arialbd.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
         ]
     else:
@@ -135,6 +138,8 @@ def load_font(size: int, bold: bool = False, mono: bool = False):
             "/System/Library/Fonts/STHeiti Light.ttc",
             "/System/Library/Fonts/HelveticaNeue.ttc",
             "/System/Library/Fonts/Supplemental/Arial.ttf",
+            r"C:\Windows\Fonts\msyh.ttc",
+            r"C:\Windows\Fonts\arial.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         ]
     for path in candidates:
@@ -166,6 +171,8 @@ def main():
     parser = argparse.ArgumentParser(description="Render scientific global transport energy figure.")
     parser.add_argument("--input", required=True, help="Path to potential_mid.npz")
     parser.add_argument("--output", required=True, help="Output PNG path")
+    parser.add_argument("--no-watermark", action="store_true", help="Disable AI research preview watermark")
+    parser.add_argument("--version-label", default="v1.1", help="Version tag shown in watermark/badge")
     args = parser.parse_args()
 
     print(f"Loading {args.input} ...")
@@ -485,6 +492,34 @@ def main():
     )
 
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
+    if not args.no_watermark:
+        img_rgba = canvas.convert("RGBA")
+        tile = Image.new("RGBA", (W_fig * 2, H_fig * 2), (0, 0, 0, 0))
+        tdraw = ImageDraw.Draw(tile)
+        f_wm = load_font(22, bold=True)
+        wm_text = f"AI RESEARCH PREVIEW · GlobalPhysicalEconomy {args.version_label}"
+        tw = tdraw.textbbox((0, 0), wm_text, font=f_wm)[2]
+        step_x, step_y = tw + 200, 210
+        for row_i, y in enumerate(range(-200, H_fig * 2, step_y)):
+            x_off = (row_i % 2) * (step_x // 2)
+            for x in range(-step_x + x_off, W_fig * 2, step_x):
+                tdraw.text((x + 1, y + 1), wm_text, fill=(255, 255, 255, 34), font=f_wm)
+                tdraw.text((x, y), wm_text, fill=(26, 34, 46, 38), font=f_wm)
+        rot = tile.rotate(22, resample=Image.BICUBIC, expand=False)
+        cx, cy = rot.size[0] // 2, rot.size[1] // 2
+        img_rgba = Image.alpha_composite(img_rgba, rot.crop((cx - W_fig // 2, cy - H_fig // 2, cx + W_fig // 2, cy + H_fig // 2)))
+        badge = Image.new("RGBA", (W_fig, H_fig), (0, 0, 0, 0))
+        bdraw = ImageDraw.Draw(badge)
+        fb1, fb2 = load_font(22, bold=True), load_font(17, mono=True)
+        b1 = f"AI-ASSISTED RESEARCH PREVIEW · {args.version_label}"
+        b2 = "Bias-Fixed Ocean/Road/Rail + 3-Round Codex Audited"
+        bw = max(bdraw.textbbox((0, 0), b1, font=fb1)[2], bdraw.textbbox((0, 0), b2, font=fb2)[2]) + 36
+        bx1, by0 = W_fig - 50, 36
+        bx0, by1 = bx1 - bw, by0 + 74
+        bdraw.rounded_rectangle([bx0, by0, bx1, by1], radius=10, fill=(255, 252, 245, 238), outline=(185, 72, 48, 225), width=2)
+        bdraw.text((bx0 + 18, by0 + 10), b1, fill=(165, 42, 28, 255), font=fb1)
+        bdraw.text((bx0 + 18, by0 + 40), b2, fill=(55, 65, 80, 255), font=fb2)
+        canvas = Image.alpha_composite(img_rgba, badge).convert("RGB")
     canvas.save(args.output, format="PNG", optimize=True)
     print(f"Saved scientific figure to {args.output} ({os.path.getsize(args.output)/1048576:.2f} MiB)")
     print(f"Summary stats: ice-free valid={pct_valid:.2f}%, direct={pct_direct:.2f}%, <=25km={pct_near25:.2f}%, unreach={pct_unreach:.2f}%")
