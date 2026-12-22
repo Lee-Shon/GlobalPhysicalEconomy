@@ -46,7 +46,7 @@
 | **能源与电力底账** | `data/world6_inputs/energy.json.gz`<br>`gas.json.gz` | OWID Energy、U.S. EIA（Form 860 / 923） | 汇总全球一次能源与发电结构，并保留美国燃气机组级参数用于电力调度子模块实验。 |
 | **人口空间与气候格网** | `data/world6_inputs/spatial.json` | 243 国人口格网、UN WUP 2025 聚落、2023 气候度日 | 由 [`code/world6/spatial.py`](code/world6/spatial.py) 聚合生成各地区城乡聚落距离与采暖/制冷度日（HDD/CDD）。 |
 | **抽象工业工艺库** | `data/process_library/l2_edges_v84_78*.csv`<br>`query_index_v84_78.json.gz` | USLCI、U.S. EPA USEEIO 及公开工程物料/能量配平 | 涵盖 **747 种抽象生产功能、871 条产品工艺链**（含资本折旧扩展版）；每条边标注证据等级（`evidence_tier`）、`narrow/mid/wide` 区间与来源参考。 |
-| **全球多式联运势能栅格** | [Releases `v1.2`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.2)<br>（`global_v12_potential_mid.npz` 及四季包） | Overture Maps、OpenStreetMap、NGA WPI、USACE、HydroRIVERS、WorldClim v2.1、GHS-SMOD | 基于统一物理规则重建全球多式联运有向图，输出静态及 `DJF / MAM / JJA / SON` 四季深水港送达能耗栅格（遵守 ODbL 1.0 / CDLA-Permissive-2.0 / CC-BY-4.0）。 |
+| **全球多式联运势能栅格** | [Releases `v1.3`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.3)<br>（`global_v13_potential_mid.npz` 及四季包） | Overture Maps、OpenStreetMap、NGA WPI、USACE、HydroRIVERS、WorldClim v2.1、GHS-SMOD | 基于统一物理规则重建全球多式联运有向图，输出静态及 `DJF / MAM / JJA / SON` 四季深水港送达能耗栅格（遵守 ODbL 1.0 / CDLA-Permissive-2.0 / CC-BY-4.0）。 |
 
 ### 数据清洗原则与已知边界
 1. **剥离高错率工厂点位**：早期尝试为 1,721 座具名工厂人工/AI 落钉，抽样审计确认错误率达 37.5%（存在大量城市中心点冒充厂址与全国产量堆单点问题），本公开版已将其**彻底剥离**，仅保留抽象工艺库（详见 [`reports/audit_reports/factory_pins_audit_27.md`](reports/audit_reports/factory_pins_audit_27.md)）。
@@ -55,16 +55,16 @@
 
 ---
 
-## 三、全球深水港送达能耗基准（`v1.2`）
+## 三、全球深水港送达能耗基准（`v1.3`）
 
-下图基于 `v1.2` 全球多式联运势能栅格绘制（完整审计摘要见 [`reports/audit_reports/v1_2_four_layer_funnel_audit_summary.md`](reports/audit_reports/v1_2_four_layer_funnel_audit_summary.md)）：
-- **全球无冰陆地面积加权中位值**：`665.6 MJ/t`（路网 `≤25 km` 直达区域 `522.4 MJ/t`，`≤5 km` 核心区 `408.8 MJ/t`）；
-- **典型区域基准**：西欧 `141.2 MJ/t`｜中国中部 `235.8 MJ/t`｜北美五大湖 `385.1 MJ/t`｜印度核心 `427.7 MJ/t`｜亚马逊盆地 `1,087.6 MJ/t`；
-- **四季无冰中位值**：`DJF 686.3` / `MAM 685.6` / `JJA 681.0` / `SON 665.0 MJ/t`。
+下图基于 `v1.3` 全球多式联运势能栅格绘制（新增 3D 隧道/高架物理坡度截断、三峡/密西西比/铁门/伏尔加-顿船闸统一口径与 `R3` 铁路跨境摩擦，9/9 Gate 1 硬断言全通过；完整盲测与审计摘要见 [`reports/audit_reports/v1_3_blind_test_and_3d_tunnel_audit.md`](reports/audit_reports/v1_3_blind_test_and_3d_tunnel_audit.md)）：
+- **全球无冰陆地面积加权中位值**：`641.4 MJ/t`（路网 `≤25 km` 直达区域 `499.4 MJ/t`，`≤5 km` 核心区 `388.7 MJ/t`）；
+- **典型区域基准**：西欧 `130.5 MJ/t`｜中国中部 `225.7 MJ/t`｜北美五大湖 `375.8 MJ/t`｜印度核心 `423.8 MJ/t`｜亚马逊盆地 `1,083.7 MJ/t`；
+- **四季无冰中位值**：`DJF 656.0` / `MAM 655.8` / `JJA 656.7` / `SON 640.6 MJ/t`。
 
-![Global Delivered Freight Energy v1.2](figures/global_transport_energy_scientific_v1_2.png)
+![Global Delivered Freight Energy v1.3](figures/global_transport_energy_scientific_v1_3.png)
 
-![Global Delivered Freight Energy Four Seasons v1.2](figures/global_transport_energy_four_seasons_v1_2.png)
+![Global Delivered Freight Energy Four Seasons v1.3](figures/global_transport_energy_four_seasons_v1_3.png)
 
 ---
 
@@ -75,7 +75,7 @@
 ├── data/
 │   ├── process_library/     # 747 抽象生产功能与 871 条产品工艺链（CSV / JSON.GZ）
 │   └── world6_inputs/       # 2023 全球宏观人口、能源、粮食、贸易与空间底账
-├── figures/                 # 全球交通送达能耗科学可视化成图（v1.1 / v1.2）
+├── figures/                 # 全球交通送达能耗科学可视化成图（v1.1 / v1.2 / v1.3）
 ├── reports/audit_reports/   # 内部查错、底层设计矛盾普查与多轮外部审计报告
 ├── tools/                   # 交通图复现绘图脚本与数据溯源校验工具
 ├── AI_DISCLOSURE.md         # AI 辅助生成声明、已知局限与溯源指纹说明
@@ -89,12 +89,12 @@
    pip install -r code/world6/requirements.txt
    python3 code/world6/app.py
    ```
-2. **复现 `v1.2` 全球交通能耗图**：从 [Releases `v1.2`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.2) 下载 `global_v12_potential_mid.npz` 后运行：
+2. **复现 `v1.3` 全球交通能耗图**：从 [Releases `v1.3`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.3) 下载 `global_v13_potential_mid.npz` 后运行：
    ```bash
    python3 tools/plot_transport_energy_map.py \
-     --input global_v12_potential_mid.npz \
-     --output figures/global_transport_energy_scientific_v1_2.png \
-     --version-label v1.2
+     --input global_v13_potential_mid.npz \
+     --output figures/global_transport_energy_scientific_v1_3.png \
+     --version-label v1.3
    ```
 
 ---
