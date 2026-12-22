@@ -1,6 +1,6 @@
 # GlobalPhysicalEconomy
 
-**全球物理经济模型（Public Research Preview · v1.2）**
+**全球物理经济模型（Public Research Preview · v1.5）**
 
 本项目构建了一个基于**物理量纲**（质量、能源、劳动工时与空间运输能耗）而非货币估值的全球宏观经济模型，用于量化三个核心问题：
 1. 在现有工程技术、自然地理与工业产能约束下，全球 80.9 亿人口的**实物生产边界**与体面生活供给能力；
@@ -46,7 +46,7 @@
 | **能源与电力底账** | `data/world6_inputs/energy.json.gz`<br>`gas.json.gz` | OWID Energy、U.S. EIA（Form 860 / 923） | 汇总全球一次能源与发电结构，并保留美国燃气机组级参数用于电力调度子模块实验。 |
 | **人口空间与气候格网** | `data/world6_inputs/spatial.json` | 243 国人口格网、UN WUP 2025 聚落、2023 气候度日 | 由 [`code/world6/spatial.py`](code/world6/spatial.py) 聚合生成各地区城乡聚落距离与采暖/制冷度日（HDD/CDD）。 |
 | **抽象工业工艺库** | `data/process_library/l2_edges_v84_78*.csv`<br>`query_index_v84_78.json.gz` | USLCI、U.S. EPA USEEIO 及公开工程物料/能量配平 | 涵盖 **747 种抽象生产功能、871 条产品工艺链**（含资本折旧扩展版）；每条边标注证据等级（`evidence_tier`）、`narrow/mid/wide` 区间与来源参考。 |
-| **全球多式联运势能栅格** | [Releases `v1.4`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.4)<br>（`global_v14_potential_mid.npz` 及四季包） | Overture Maps、OpenStreetMap、NGA WPI、USACE、HydroRIVERS、WorldClim v2.1、GHS-SMOD | 基于统一物理规则重建全球多式联运有向图，输出静态及 `DJF / MAM / JJA / SON` 四季深水港送达能耗栅格（遵守 ODbL 1.0 / CDLA-Permissive-2.0 / CC-BY-4.0）。 |
+| **全球多式联运势能栅格** | [Releases `v1.5`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.5)<br>（`global_v15_potential_mid.npz` 及四季包） | Overture Maps、OpenStreetMap、NGA WPI、USACE、HydroRIVERS、WorldClim v2.1、GHS-SMOD | 基于统一物理规则重建全球多式联运有向图，输出静态及 `DJF / MAM / JJA / SON` 四季深水港送达能耗栅格（遵守 ODbL 1.0 / CDLA-Permissive-2.0 / CC-BY-4.0）。 |
 
 ### 数据清洗原则与已知边界
 1. **剥离高错率工厂点位**：早期尝试为 1,721 座具名工厂人工/AI 落钉，抽样审计确认错误率达 37.5%（存在大量城市中心点冒充厂址与全国产量堆单点问题），本公开版已将其**彻底剥离**，仅保留抽象工艺库（详见 [`reports/audit_reports/factory_pins_audit_27.md`](reports/audit_reports/factory_pins_audit_27.md)）。
@@ -55,16 +55,16 @@
 
 ---
 
-## 三、全球深水港送达能耗基准（`v1.4`）
+## 三、全球深水港送达能耗基准（`v1.5`）
 
-下图基于 `v1.4` 全球多式联运势能栅格绘制（新增分国实证国道/省道三档铺装校准、接通全球 37 座离岸孤岛海港与 24 线程原生 C++20 并行求解器，9/9 Gate 1 硬断言全通过、24 条跨大洲样本外真实货运走廊盲测验证；完整报告见 [`reports/audit_reports/v1_4_trunk_calibration_and_orphan_ports_audit.md`](reports/audit_reports/v1_4_trunk_calibration_and_orphan_ports_audit.md)）：
-- **全球无冰陆地面积加权中位值**：`633.6 MJ/t`（路网 `≤25 km` 直达区域 `493.7 MJ/t`，`≤5 km` 核心区 `384.0 MJ/t`）；
-- **典型区域基准**：西欧 `130.5 MJ/t`｜中国中部 `225.7 MJ/t`｜北美五大湖 `375.8 MJ/t`｜印度核心 `423.3 MJ/t`｜亚马逊盆地 `1,070.6 MJ/t`；
-- **四季无冰中位值**：`DJF 647.8` / `MAM 647.6` / `JJA 647.8` / `SON 632.1 MJ/t`。
+下图基于 `v1.5` 全球多式联运势能栅格绘制（采用直观绿→黄→橙→红等面积色阶，在 `v1.4` 分国国道校准与 37 座离岸孤岛海港修复基础上，进一步打通全球 96 座河口海港江海换装、补齐 1,149 处内河沿江公水码头并修复全球 34 个大河感潮河口水文盲区，长江南京/武汉/重庆江海联运与密西西比/莱茵/亚马孙全线贯通，9/9 Gate 1 硬断言全通过；完整报告见 [`reports/audit_reports/v1_5_global_inland_water_and_tidal_estuary_audit.md`](reports/audit_reports/v1_5_global_inland_water_and_tidal_estuary_audit.md)）：
+- **全球无冰陆地面积加权中位值**：`629.0 MJ/t`（路网 `≤25 km` 直达区域 `491.0 MJ/t`，`≤5 km` 核心区 `381.4 MJ/t`）；
+- **典型区域基准**：西欧 `130.5 MJ/t`｜中国中部 `220.1 MJ/t`｜北美五大湖 `355.7 MJ/t`｜印度核心 `423.3 MJ/t`｜亚马逊盆地 `1,020.4 MJ/t`；
+- **四季无冰中位值**：`DJF 643.7` / `MAM 643.5` / `JJA 643.6` / `SON 628.2 MJ/t`。
 
-![Global Delivered Freight Energy v1.4](figures/global_transport_energy_scientific_v1_4.png)
+![Global Delivered Freight Energy v1.5](figures/global_transport_energy_scientific_v1_5.png)
 
-![Global Delivered Freight Energy Four Seasons v1.4](figures/global_transport_energy_four_seasons_v1_4.png)
+![Global Delivered Freight Energy Four Seasons v1.5](figures/global_transport_energy_four_seasons_v1_5.png)
 
 ---
 
@@ -75,7 +75,7 @@
 ├── data/
 │   ├── process_library/     # 747 抽象生产功能与 871 条产品工艺链（CSV / JSON.GZ）
 │   └── world6_inputs/       # 2023 全球宏观人口、能源、粮食、贸易与空间底账
-├── figures/                 # 全球交通送达能耗科学可视化成图（v1.1 – v1.4）
+├── figures/                 # 全球交通送达能耗科学可视化成图（v1.1 – v1.5）
 ├── reports/audit_reports/   # 内部查错、底层设计矛盾普查与多轮外部审计报告
 ├── tools/                   # 交通图复现绘图脚本与数据溯源校验工具
 ├── AI_DISCLOSURE.md         # AI 辅助生成声明、已知局限与溯源指纹说明
@@ -89,12 +89,12 @@
    pip install -r code/world6/requirements.txt
    python3 code/world6/app.py
    ```
-2. **复现 `v1.4` 全球交通能耗图**：从 [Releases `v1.4`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.4) 下载 `global_v14_potential_mid.npz` 后运行：
+2. **复现 `v1.5` 全球交通能耗图**：从 [Releases `v1.5`](https://github.com/Lee-Shon/GlobalPhysicalEconomy/releases/tag/v1.5) 下载 `global_v15_potential_mid.npz` 后运行：
    ```bash
    python3 tools/plot_transport_energy_map.py \
-     --input global_v14_potential_mid.npz \
-     --output figures/global_transport_energy_scientific_v1_4.png \
-     --version-label v1.4
+     --input global_v15_potential_mid.npz \
+     --output figures/global_transport_energy_scientific_v1_5.png \
+     --version-label v1.5
    ```
 
 ---
