@@ -28,30 +28,27 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
-# Exact matplotlib "inferno" 16-stop control points (sRGB 0..255), reversed so
-# low energy = bright warm cream, high energy = dark deep violet-black.
-INFERNO_R_STOPS = np.array([
-    [252, 255, 164],  # 0.000  (<= 40 MJ/t)
-    [247, 226, 102],  # 0.067
-    [251, 193,  62],  # 0.133
-    [251, 159,  38],  # 0.200
-    [245, 125,  21],  # 0.267
-    [232,  92,  35],  # 0.333
-    [212,  65,  55],  # 0.400
-    [188,  45,  77],  # 0.467
-    [160,  31,  97],  # 0.533
-    [132,  24, 109],  # 0.600
-    [104,  21, 114],  # 0.667
-    [ 76,  18, 110],  # 0.733
-    [ 50,  15,  97],  # 0.800
-    [ 28,  14,  73],  # 0.867
-    [ 13,  10,  42],  # 0.933
-    [  4,   4,  15],  # 1.000  (>= 2560 MJ/t)
+# Publication-grade Green -> Yellow -> Orange -> Red -> Deep Crimson (ColorBrewer RdYlGn reversed):
+# low energy = lush emerald green (fast/cheap coastal access), mid = warm yellow/orange,
+# high energy = vivid red -> deep crimson (never muddy pitch-black).
+RDYLGN_R_STOPS = np.array([
+    [  0, 104,  55],  # 0.000 (<= 40 MJ/t)
+    [ 26, 152,  80],  # 0.111
+    [102, 189,  99],  # 0.222
+    [166, 217, 106],  # 0.333
+    [217, 239, 139],  # 0.444
+    [254, 224, 139],  # 0.556 (~320-400 MJ/t)
+    [253, 174,  97],  # 0.667 (~640 MJ/t)
+    [244, 109,  67],  # 0.778
+    [215,  48,  39],  # 0.889 (~1280 MJ/t)
+    [165,   0,  38],  # 1.000 (>= 2560 MJ/t)
 ], dtype=np.float32)
+
+INFERNO_R_STOPS = RDYLGN_R_STOPS
 
 
 def colormap_inferno_r(t: np.ndarray) -> np.ndarray:
-    """Map normalized t in [0, 1] to uint8 RGB array (..., 3)."""
+    """Map normalized t in [0, 1] to uint8 RGB array (..., 3) using Green->Yellow->Red."""
     t_clip = np.clip(t, 0.0, 1.0)
     n = len(INFERNO_R_STOPS) - 1
     pos = t_clip * n
