@@ -1,13 +1,15 @@
 # GlobalPhysicalEconomy
 
-**全球物理经济模型（Public Research Preview · v1.9）**
+**Global Physical Economy Model · 全球物理经济模型（Public Research Preview · v1.9）**
+
+> **Overview (English):** An open, AI-assisted exploratory research model built strictly in **physical units** (mass, energy `MJ`, labor hours `h`, and spatial freight energy `MJ/tonne`) rather than monetary valuation. It combines a 747-process physical input-output library, a 2023 global macro living-budget model, and a **342M-node / 800M-edge global multimodal transport network** (roads, railways, Top-25 navigable rivers, 1,466 deep-water ocean ports, and 4-season freeze/monsoon dynamics) solving delivered freight energy to the nearest deep-water ocean port. All audit logs and known limitations are published transparently ([`AI_DISCLOSURE.md`](AI_DISCLOSURE.md), [`reports/audit_reports/`](reports/audit_reports/)). **Independent critique, anomaly reports, and methodological corrections via Issues/PRs are warmly welcomed.**
 
 本项目构建了一个基于**物理量纲**（质量、能源、劳动工时与空间运输能耗）而非货币估值的全球宏观经济模型，用于量化三个核心问题：
 1. 在现有工程技术、自然地理与工业产能约束下，全球 80.9 亿人口的**实物生产边界**与体面生活供给能力；
 2. 维持基本与现代生活标准的**全链最低必要工时与能耗下限**；
 3. 物理可行下限与现实经济表现之间的差距——量化能源转换损耗、空间物流阻力与市场组织摩擦的相对占比。
 
-> 本仓库为**人机协作与 AI 辅助生成的研究预览版**，而非官方统计公报。模型边界、已知误差与全部内部审计报告均原样公开，详见 [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) 与 [`reports/audit_reports/`](reports/audit_reports/)。
+> 本仓库为**人机协作与 AI 辅助生成的探索性研究预览版**，而非官方统计公报。模型边界、已知误差与全部内部审计报告均原样公开，详见 [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md) 与 [`reports/audit_reports/`](reports/audit_reports/)。非常欢迎研究者与同行通过 Issue / PR 指出任何地理、工程或口径上的异常与偏差。
 
 ---
 
